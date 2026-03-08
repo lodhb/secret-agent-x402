@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "outDir": ".codex-dist"
+  },
+  "include": ["api/**/*.ts", "dev-server.ts"]
+}

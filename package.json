@@ -1,0 +1,24 @@
+{
+  "name": "secret-agent-x402",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build:dev": "tsc -p tsconfig.dev.json",
+    "dev": "npm run build:dev && node --env-file-if-exists=.env.local .codex-dist/dev-server.js",
+    "dev:vercel": "npx vercel dev",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@coinbase/x402": "^0.6.3",
+    "express": "^4.21.2",
+    "x402-express": "^1.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^22.17.0",
+    "@vercel/node": "^5.3.24",
+    "typescript": "^5.9.2",
+    "vercel": "latest"
+  }
+}
