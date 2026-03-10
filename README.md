@@ -4,7 +4,7 @@ This project exposes one protected endpoint:
 
 - `GET /api/secret`
 
-The endpoint returns the configured `SECRET_VALUE` environment variable
+The endpoint returns one randomly selected value from the configured `SECRET_VALUES` array.
 
 only after a valid x402 payment for:
 
@@ -29,7 +29,8 @@ Copy `.env.example` to `.env.local` and set all values:
 - `CDP_API_KEY_SECRET` (from CDP portal):
   - base64 Ed25519 key, or
   - PEM EC private key (`-----BEGIN EC PRIVATE KEY----- ...`)
-- `SECRET_VALUE`
+- `SECRET_VALUES`
+  - JSON array of strings, for example `["secret-one","secret-two","secret-three"]`
 
 ## Local Run
 
@@ -57,7 +58,7 @@ Expected success:
 ```json
 {
   "paid": true,
-  "secret": "<SECRET_VALUE>"
+  "secret": "<one randomly selected value>"
 }
 ```
 
@@ -69,7 +70,7 @@ Expected success:
    - `MERCHANT_WALLET`
    - `CDP_API_KEY_ID`
    - `CDP_API_KEY_SECRET`
-   - `SECRET_VALUE`
+   - `SECRET_VALUES`
 4. Deploy.
 
 Your live endpoint:
